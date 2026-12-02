@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LULA EDU — Entrar</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(160deg,#021024,#052659 60%,#5483B3);color:#111}
+#lw-c{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#lw-k{background:#fff;border-radius:16px;padding:26px 24px;width:100%;max-width:360px;box-shadow:0 12px 40px #0006;text-align:center}
+#lw-k h1{margin:6px 0 2px;color:#052659;font-size:22px}#lw-k p{margin:0 0 14px;color:#667;font-size:13.5px}
+#lw-logo{width:64px;height:64px;border-radius:50%;background:#052659;color:#f5c542;display:inline-flex;align-items:center;justify-content:center;font:800 30px system-ui}
+#lw-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:10px 0 6px;padding:12px;border:1px solid #c4c9d4;border-radius:10px;background:#fff;color:#1f2937;font:600 15px system-ui;cursor:pointer}
+#lw-b[disabled]{opacity:.6;cursor:default}
+#lw-m{font-size:13px;min-height:18px;color:#1e3a8a;margin-top:8px;line-height:1.45}
+#lw-m.e{color:#b91c1c}
+#lw-bar{height:6px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:10px;display:none}#lw-bar i{display:block;height:100%;width:0;background:#2e7d32;transition:width .2s}
+#lw-s{display:none;margin-top:10px;background:transparent;border:0;color:#475569;text-decoration:underline;cursor:pointer;font-size:12.5px}
+small.lw{display:block;margin-top:14px;color:#778;font-size:11.5px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="lw-c"><div id="lw-k">
+<div id="lw-logo">L</div>
+<h1>LULA EDU</h1>
+<p>Sistema de gestão escolar · entrada da escola</p>
+<button type="button" id="lw-b"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.4 0 20.1 0 24s1 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar com Google</button>
+<div id="lw-bar"><i></i></div>
+<div id="lw-m"></div>
+<button type="button" id="lw-s">Sair desta conta Google</button>
+<small class="lw">Esta página não contém dados da escola. Os dados só são entregues a contas aprovadas pelo Administrador.</small>
+</div></div>
+<script>
+/* LULA EDU · página de entrada para a internet (sem dados).
+   1) Entrar com Google (Firebase Authentication).  2) Confirmar na nuvem que a conta foi aprovada (membros).
+   3) Receber o sistema guardado na nuvem (só membros podem ler) e abri-lo aqui; fica em cache para abrir mais depressa
+      e sem internet. Contas novas ficam como «pedido de acesso» até o Administrador aprovar. */
+(function(){"use strict";
+var W=window,D=document,KC="esfejny_google_v1",KSS="lula_g_sess",KOK="lula_web_ok",SDKV="10.12.2";
+function $(i){return D.getElementById(i)}
+function msg(t,e){var m=$("lw-m");m.textContent=t||"";m.className=e?"e":""}
+function barra(p){var b=$("lw-bar");if(p==null){b.style.display="none";return}b.style.display="block";b.firstChild.style.width=Math.round(p*100)+"%"}
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
+/* configuração (vem no link de convite: #lulag=…) */
+(function(){try{var m=/[#&]lulag=([A-Za-z0-9_\-]+)/.exec(location.hash||"");if(!m)return;var s=m[1].replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var o=JSON.parse(decodeURIComponent(escape(atob(s))));if(o&&o.apiKey&&o.projectId&&o.esp){var c=ld(KC,{});c.apiKey=o.apiKey;c.projectId=o.projectId;c.authDomain=o.authDomain||(o.projectId+".firebaseapp.com");c.esp=o.esp;c.on=1;localStorage.setItem(KC,JSON.stringify(c))}history.replaceState(null,"",location.pathname+location.search)}catch(e){}})();
+var C=ld(KC,{});
+if(!(C.apiKey&&C.projectId&&C.esp)){$("lw-b").disabled=true;msg("Abra o «link de convite» que o Administrador da escola lhe enviou.",1);return}
+var BASE="projects/"+C.projectId+"/databases/(default)/documents",URL_="https://firestore.googleapis.com/v1/"+BASE,ESP=BASE+"/espacos/"+C.esp;
+function post(u,body,tok){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){var m=(j&&j.error&&(j.error.message||j.error.status))||("HTTP "+r.status);var er=new Error(/PERMISSION_DENIED|insufficient/i.test(m)?"Sem permissão na nuvem.":m);er.status=r.status;throw er}return j})},function(){var er=new Error("Sem internet.");er.net=1;throw er})}
+function campo(d,k){var f=d&&d.fields&&d.fields[k];return f?(f.stringValue!=null?f.stringValue:f.integerValue!=null?+f.integerValue:null):null}
+/* cache local do sistema (IndexedDB) */
+function idb(){return new Promise(function(ok,ko){var r=indexedDB.open("lula_web",1);r.onupgradeneeded=function(){r.result.createObjectStore("s")};r.onsuccess=function(){ok(r.result)};r.onerror=function(){ko(r.error)}})}
+function cGet(k){return idb().then(function(db){return new Promise(function(ok){var t=db.transaction("s").objectStore("s").get(k);t.onsuccess=function(){ok(t.result||null)};t.onerror=function(){ok(null)}})}).catch(function(){return null})}
+function cPut(k,v){return idb().then(function(db){return new Promise(function(ok){var t=db.transaction("s","readwrite");t.objectStore("s").put(v,k);t.oncomplete=function(){ok(true)};t.onerror=function(){ok(false)}})}).catch(function(){return false})}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function gunzip(u){return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+/* abrir o sistema nesta página */
+function abrir(html,u,papel){try{sessionStorage.setItem(KSS,JSON.stringify({email:u.email,uid:u.uid,papel:papel}))}catch(e){}var c=ld(KC,{});c.on=1;try{localStorage.setItem(KC,JSON.stringify(c))}catch(e){}W.__LULA_WEB=1;msg("A abrir o sistema…");setTimeout(function(){D.open();D.write(html);D.close()},30)}
+function sistema(u,tok,papel){msg("Autorizado ✅ A verificar a versão do sistema…");
+  return post(URL_+":batchGet",{documents:[ESP+"/sistema/info"]},tok).then(function(r){var x=Array.isArray(r)?r[0]:null;if(!x||!x.found)throw new Error("O Administrador ainda não publicou o sistema na nuvem (Sistema › Utilizadores › «Publicar o sistema para a internet»).");
+    var info={partes:campo(x.found,"partes"),hash:campo(x.found,"hash"),nome:campo(x.found,"nome"),t:campo(x.found,"t")};
+    return cGet("info").then(function(ci){if(ci&&ci.hash===info.hash){return cGet("html").then(function(h){if(h)return h;return baixar(info,tok)})}return baixar(info,tok)})})}
+function baixar(info,tok){var n=+info.partes||0,nomes=[];for(var i=0;i<n;i++)nomes.push(ESP+"/sistema/p"+i);msg("A receber o sistema ("+(info.nome||"")+")…");barra(.05);
+  var partes=new Array(n),feitas=0,seq=Promise.resolve();
+  nomes.forEach(function(nm,i){seq=seq.then(function(){return post(URL_+":batchGet",{documents:[nm]},tok).then(function(r){var x=r&&r[0];if(!x||!x.found)throw new Error("Parte "+(i+1)+" do sistema em falta na nuvem.");partes[i]=campo(x.found,"d");feitas++;barra(.05+.85*feitas/n)})})});
+  return seq.then(function(){var b64=partes.join("");return gunzip(unb64(b64))}).then(function(html){barra(1);return cPut("html",html).then(function(){return cPut("info",info)}).then(function(){return html})})}
+function verificar(u){msg("A verificar a autorização de "+u.email+"…");$("lw-s").style.display="inline-block";
+  return u.getIdToken().then(function(tok){return post(URL_+":batchGet",{documents:[ESP+"/membros/"+u.uid]},tok).then(function(r){var x=Array.isArray(r)?r[0]:null;
+    if(x&&x.found){var papel=campo(x.found,"papel")||"editor";try{localStorage.setItem(KOK,JSON.stringify({uid:u.uid,email:u.email,papel:papel,t:Date.now()}))}catch(e){}return sistema(u,tok,papel).then(function(h){abrir(h,u,papel)})}
+    try{localStorage.removeItem(KOK)}catch(e){}
+    return post(URL_+":commit",{writes:[{update:{name:ESP+"/pedidos/"+u.uid,fields:{email:{stringValue:u.email},nome:{stringValue:u.displayName||u.email},uid:{stringValue:u.uid},t:{stringValue:new Date().toISOString()}}}}]},tok).then(function(){msg("✅ Pedido de acesso enviado para "+u.email+". Quando o Administrador aprovar, volte a abrir esta página.")})})})
+  .catch(function(e){barra(null);
+    /* sem internet: abre a última versão guardada, se esta conta já foi aprovada neste aparelho */
+    var ok=ld(KOK,null);if(e.net&&ok&&ok.uid===u.uid){return cGet("html").then(function(h){if(h){msg("Sem internet: a abrir a última versão guardada neste aparelho…");abrir(h,u,ok.papel)}else msg("Sem internet e sem versão guardada neste aparelho.",1)})}
+    msg(e.message,1)})}
+function erroG(e){var c=String(e&&e.code||"");if(/unauthorized-domain/.test(c))return"Este endereço ainda não está autorizado no Firebase (Authentication › Settings › Authorized domains).";if(/popup-closed|cancelled-popup/.test(c))return"A janela do Google foi fechada.";if(/operation-not-allowed/.test(c))return"O Administrador ainda não activou o Google no Firebase.";if(/network/.test(c))return"Sem internet.";return String(e&&e.message||e)}
+function js(u){return new Promise(function(ok,ko){if(/app-compat/.test(u)&&W.firebase&&W.firebase.initializeApp){ok();return}if(/auth-compat/.test(u)&&W.firebase&&W.firebase.auth&&W.firebase.auth.GoogleAuthProvider){ok();return}var s=D.createElement("script");s.src=u;s.onload=ok;s.onerror=function(){ko(new Error("Sem internet."))};D.head.appendChild(s)})}
+var AUTH=null;
+js("https://www.gstatic.com/firebasejs/"+SDKV+"/firebase-app-compat.js").then(function(){return js("https://www.gstatic.com/firebasejs/"+SDKV+"/firebase-auth-compat.js")}).then(function(){
+  var a;try{a=W.firebase.app("lulag")}catch(e){a=W.firebase.initializeApp({apiKey:C.apiKey,authDomain:C.authDomain,projectId:C.projectId},"lulag")}AUTH=a.auth();
+  AUTH.getRedirectResult().catch(function(e){msg(erroG(e),1)});
+  var primeiro=true;AUTH.onAuthStateChanged(function(u){if(!primeiro)return;primeiro=false;if(u)verificar(u);else msg("")})
+}).catch(function(e){var ok=ld(KOK,null);cGet("html").then(function(h){if(h&&ok){msg("Sem internet: a abrir a última versão guardada…");abrir(h,{email:ok.email,uid:ok.uid},ok.papel)}else msg("Sem internet. Ligue-se e volte a tentar.",1)})});
+$("lw-b").addEventListener("click",function(){if(!AUTH){msg("A preparar… tente de novo dentro de instantes.");return}msg("A abrir o Google…");var p=new W.firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  AUTH.signInWithPopup(p).then(function(r){if(r&&r.user)return verificar(r.user)}).catch(function(e){if(/popup-blocked|operation-not-supported/.test(String(e.code||"")))return AUTH.signInWithRedirect(p);msg(erroG(e),1)})});
+$("lw-s").addEventListener("click",function(){if(AUTH)AUTH.signOut().then(function(){try{localStorage.removeItem(KOK);sessionStorage.removeItem(KSS)}catch(e){}$("lw-s").style.display="none";msg("Saiu da conta Google.")})});
+})();
+</script>
+</body>
+</html>
